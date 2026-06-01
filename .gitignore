@@ -8,6 +8,12 @@
 .obsidian/plugins/obsidian-git/.gitignore
 .hotreload
 
+# Obsidian Git plugin BINARY — fetched by install.sh, not versioned
+# (we DO track .obsidian/plugins/obsidian-git/data.json, the config)
+.obsidian/plugins/obsidian-git/main.js
+.obsidian/plugins/obsidian-git/manifest.json
+.obsidian/plugins/obsidian-git/styles.css
+
 # Secrets
 .env
 .env.*

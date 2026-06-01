@@ -4,31 +4,35 @@ An Obsidian notes vault wired for **Claude Code** with **automatic git
 versioning**. Edit notes by hand in Obsidian or with Claude — changes are
 committed and pushed for you.
 
-## Use this template
+## Quick start
 
-1. Click **"Use this template" → "Create a new repository"** on GitHub.
-2. (Maintainers of this template repo: enable the button under
-   **Settings → General → check "Template repository"**.)
-3. `git clone` your new repo, then in Obsidian: **Open folder as vault** →
-   select the cloned folder.
+```bash
+# Create your own repo from this template and clone it (needs the gh CLI):
+gh repo create my-vault --template pauvelasco-qida/obsidian-template --private --clone
+cd my-vault
 
-## First-time setup
+# One-shot setup: makes the hook executable, sets your git identity,
+# and downloads the Obsidian Git plugin so you skip the community store.
+./install.sh
+```
 
-1. **Set your git identity** (this template ships with none):
-   ```bash
-   git config user.name  "Your Name"
-   git config user.email "you@example.com"
-   ```
-2. **Add a remote and make the first push** (the template has no commits / no remote):
-   ```bash
-   git add -A && git commit -m "chore: initial vault"
-   git remote add origin git@github.com:you/your-vault.git
-   git push -u origin main
-   ```
-3. **Install the Obsidian Git plugin**: Obsidian → Settings → Community plugins →
-   turn off Restricted mode → **Browse** → install **"Git"** (by Vinzent03) →
-   **Enable**. The shipped `.obsidian/plugins/obsidian-git/data.json` config then
-   takes effect (commit-and-sync + push every 10 min).
+Then in Obsidian: **Open folder as vault** → select `my-vault`. The Git plugin
+loads automatically. Done.
+
+> No `gh`? Click **"Use this template" → "Create a new repository"** on GitHub,
+> `git clone` it, then run `./install.sh`. On Windows run the installer in
+> **Git Bash** or **WSL**.
+
+### What `./install.sh` does (idempotent, re-runnable)
+
+1. `chmod +x` the auto-commit hook.
+2. Sets `git config user.name` / `user.email` if missing (auto-commits need it).
+3. Downloads the **Obsidian Git** plugin binary (latest release) into
+   `.obsidian/plugins/obsidian-git/` — no manual community-store install.
+   Re-run with `FORCE=1 ./install.sh` to upgrade the plugin.
+
+The plugin binary is **not** committed (it's in `.gitignore`); only its config
+(`data.json`) is versioned, so your vault stays small and reproducible.
 
 ## How the automatic git flow works (3 layers)
 
