@@ -1,0 +1,15 @@
+{
+  "commitMessage": "vault backup: {{date}}",
+  "autoCommitMessage": "vault backup: {{date}} ({{numFiles}} files)",
+  "commitDateFormat": "YYYY-MM-DD HH:mm:ss",
+  "autoSaveInterval": 10,
+  "autoPushInterval": 10,
+  "autoPullInterval": 0,
+  "autoPullOnBoot": true,
+  "disablePush": false,
+  "pullBeforePush": true,
+  "autoBackupAfterFileChange": false,
+  "listChangedFilesInMessageBody": true,
+  "showStatusBar": true,
+  "syncMethod": "merge"
+}

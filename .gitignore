@@ -1,0 +1,28 @@
+# Obsidian per-machine / ephemeral state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/cache
+.obsidian/.cache/
+.trash/
+.obsidian/plugins/obsidian-git/.gitignore
+.hotreload
+
+# Secrets
+.env
+.env.*
+*.local
+.obsidian/plugins/*/.env
+
+# OS junk
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# Editor junk
+.idea/
+*.swp
+*~
