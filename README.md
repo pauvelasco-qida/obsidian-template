@@ -38,15 +38,19 @@ The plugin binary is **not** committed (it's in `.gitignore`); only its config
 
 | Layer | What it does | When |
 |-------|--------------|------|
-| **Obsidian Git plugin** | commit-and-sync **+ push** every 10 min | edits made directly in Obsidian |
-| **Claude Code Stop hook** | **commits** changes (no push) | after Claude finishes a turn |
+| **Obsidian Git plugin** | commit-and-sync **+ push** after each file change (~1 min) | edits made directly in Obsidian |
+| **Claude Code Stop hook** | **commits + pushes** changes | after Claude finishes a turn |
 | **Conventional commits + `/commit`** | clean, typed commit messages | manual / triggered |
 
-**Coordination model: Claude commits, Obsidian Git pushes.** Never both push, so
-there are no push races. In normal Claude editing the tree is already clean when
-the plugin's timer fires, so it just pushes Claude's commit.
+**Both layers commit AND push** so notes land on the remote hands-free —
+whether you edit in Obsidian (plugin syncs ~1 min after each change) or via
+Claude (hook commits + pushes at turn end, even with Obsidian closed). Pushes are
+safe: each side pulls/rebases before pushing and retries once, so the two never
+corrupt each other — at worst a conflicting concurrent edit is left for you to
+resolve in Obsidian Git's conflict view.
 
-- Disable the Claude auto-commit for a shell: `export OBSIDIAN_AUTOCOMMIT=0`.
+- Disable Claude auto-commit for a shell: `export OBSIDIAN_AUTOCOMMIT=0`.
+- Keep commits local but skip the push: `export OBSIDIAN_AUTOPUSH=0`.
 - Disable it permanently: remove the `Stop` hook from `.claude/settings.json`.
 - The `/commit` slash command (`.claude/commands/commit.md`) works without any
   plugin; if you have the official commit plugin its `/commit` works too.
@@ -62,9 +66,10 @@ automatically (see `CLAUDE.md`).
 
 Cloning a repo that contains `.claude/settings.json` means its hooks run once you
 **trust** the directory in Claude Code — there is no separate per-hook prompt.
-This template's only hook is `.claude/hooks/auto-commit.sh`, which **commits
-local changes and never pushes, never sends data anywhere, and always exits 0**.
-Review it before trusting the repo.
+This template's only hook is `.claude/hooks/auto-commit.sh`, which **commits your
+vault changes and pushes them to your own `origin` remote** (nowhere else), and
+always exits 0. Review it before trusting the repo. Set `OBSIDIAN_AUTOPUSH=0` if
+you want commit-only.
 
 Never store secrets in notes — the vault auto-pushes to a remote. `.gitignore`
 already excludes `.env*` and `*.local`.
